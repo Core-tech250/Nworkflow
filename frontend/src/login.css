@@ -4,7 +4,7 @@
 }
 
 .kinetic-gradient-text {
-    background: linear-gradient(135deg, #ff4b8b 0%, #00a2ff 100%);
+    background: linear-gradient(135deg, #3b82f6 0%, #00a2ff 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -184,8 +184,8 @@
 .btn-submit {
     width: 100%;
     padding: 1rem;
-    background-color: #ff4b8b;
-    color: #5e0029;
+    background-color: #3b82f6;
+    color: #ffffff;
     font-weight: 700;
     border: none;
     border-radius: 0.375rem;
@@ -200,7 +200,7 @@
 }
 
 .btn-submit:hover {
-    background-color: var(--pink-primary, #ff4b8b);
+    background-color: var(--theme-primary, #3b82f6);
     transform: scale(0.98);
 }
 
@@ -263,7 +263,7 @@
 }
 
 .login-footer a {
-    color: var(--pink-primary, #ff4b8b);
+    color: var(--theme-primary, #3b82f6);
     font-weight: 700;
     text-decoration: none;
     margin-left: 0.25rem;
@@ -280,7 +280,7 @@
     left: -6rem;
     width: 24rem;
     height: 24rem;
-    background-color: rgba(255, 137, 170, 0.1);
+    background-color: rgba(59, 130, 246, 0.1);
     border-radius: 50%;
     filter: blur(120px);
     z-index: 0;
@@ -304,7 +304,7 @@
     right: 0;
     width: 8rem;
     height: 8rem;
-    background-color: rgba(255, 137, 170, 0.05);
+    background-color: rgba(59, 130, 246, 0.05);
     filter: blur(48px);
     z-index: 0;
 }

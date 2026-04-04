@@ -5,6 +5,7 @@
 
 import React from 'react';
 import { motion } from 'motion/react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Zap, 
   Settings, 
@@ -20,6 +21,7 @@ import DotGrid from './DotGrid';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = React.useState(false);
+  const navigate = useNavigate();
 
   return (
     <nav className="navbar">
@@ -39,7 +41,7 @@ const Navbar = () => {
         </div>
 
         <div className="desktop-actions">
-          <button className="btn-login">Log in</button>
+          <button className="btn-login" onClick={() => navigate('/login')}>Log in</button>
           <button className="btn-primary">
             Join now
           </button>
@@ -62,7 +64,7 @@ const Navbar = () => {
           <a href="#solutions" className="mobile-nav-link">Solutions</a>
           <a href="#pricing" className="mobile-nav-link">Pricing</a>
           <hr className="mobile-divider" />
-          <button className="mobile-login">Log in</button>
+          <button className="mobile-login" onClick={() => { navigate('/login'); setIsOpen(false); }}>Log in</button>
           <button className="btn-primary btn-primary-mobile">
             Join now
           </button>
@@ -91,6 +93,7 @@ const FeatureCard = ({ icon: Icon, title, description, linkText, iconColorClass 
 );
 
 export default function App() {
+  const navigate = useNavigate();
   return (
     <div className="app-container">
       <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: -1 }}>
@@ -98,7 +101,7 @@ export default function App() {
           dotSize={6}
           gap={16}
           baseColor="#2d292cff"
-          activeColor="#ff4b8b"
+          activeColor="#3b82f6"
           proximity={120}
           resistance={750}
           returnDuration={1.5}
@@ -132,7 +135,7 @@ export default function App() {
               <button className="btn-hero-primary">
                 Try Now
               </button>
-              <button className="btn-hero-secondary">
+              <button className="btn-hero-secondary" onClick={() => navigate('/jobs')}>
                 View Careers
               </button>
             </div>
@@ -184,7 +187,7 @@ export default function App() {
             title="AI Matching"
             description="Our neural engines don't just read resumes; they decode your professional trajectory and latent potential."
             linkText="Explore Engine"
-            iconColorClass="icon-pink"
+            iconColorClass="icon-theme"
           />
           <FeatureCard 
             icon={Banknote}

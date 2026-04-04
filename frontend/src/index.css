@@ -1,12 +1,12 @@
 :root {
-  --font-headline: 'Plus Jakarta Sans', sans-serif;
-  --font-body: 'Manrope', sans-serif;
-  --font-label: 'Manrope', sans-serif;
-  --bg-dark: #050505;
-  --bg-card: #111111;
-  --bg-card-hover: #1a1a1a;
-  --pink-primary: #ff4b8b;
-  --pink-secondary: #ff2d78;
+  --font-headline: 'Manrope', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-label: 'Inter', sans-serif;
+  --bg-dark: #0f1014;
+  --bg-card: #191b23;
+  --bg-card-hover: #222530;
+  --theme-primary: #3b82f6;
+  --theme-secondary: #60a5fa;
   --blue-primary: #00e5ff;
   --blue-secondary: #00a2ff;
   --text-white: #ffffff;
@@ -35,7 +35,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 ::selection {
-  background-color: rgba(255, 75, 139, 0.3);
+  background-color: rgba(59, 130, 246, 0.3);
 }
 
 * {
@@ -61,6 +61,11 @@ h1, h2, h3, h4, h5, h6,
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-light);
+  pointer-events: none;
+}
+
+.navbar-container {
+  pointer-events: auto;
 }
 
 .navbar-container {
@@ -124,7 +129,7 @@ h1, h2, h3, h4, h5, h6,
   left: 0;
   width: 100%;
   height: 2px;
-  background-color: var(--pink-primary);
+  background-color: var(--theme-primary);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.2s ease;
@@ -162,7 +167,7 @@ h1, h2, h3, h4, h5, h6,
 
 .btn-primary {
   padding: 0.625rem 1.5rem;
-  background: linear-gradient(to right, var(--pink-primary), var(--pink-secondary));
+  background: linear-gradient(to right, var(--theme-primary), var(--theme-secondary));
   color: var(--text-white);
   font-size: 0.875rem;
   font-weight: 600;
@@ -173,7 +178,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .btn-primary:hover {
-  box-shadow: 0 0 20px rgba(255, 75, 139, 0.4);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
 }
 
 .mobile-menu-btn {
@@ -328,7 +333,7 @@ h1, h2, h3, h4, h5, h6,
   width: 90%;
   height: 5px;
   /* background-color: rgba(0, 229, 255, 0.3); */
-  background-color: var(--pink-primary);
+  background-color: var(--theme-primary);
 }
 
 .hero-desc {
@@ -349,7 +354,7 @@ h1, h2, h3, h4, h5, h6,
 
 .btn-hero-primary {
   padding: 1rem 2rem;
-  background: linear-gradient(to right, var(--pink-primary), var(--pink-secondary));
+  background: linear-gradient(to right, var(--theme-primary), var(--theme-secondary));
   color: var(--text-white);
   font-weight: 700;
   border-radius: 0.75rem;
@@ -359,7 +364,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .btn-hero-primary:hover {
-  box-shadow: 0 0 30px rgba(255, 75, 139, 0.5);
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
   transform: scale(1.05);
 }
 
@@ -473,7 +478,7 @@ h1, h2, h3, h4, h5, h6,
   transform: translate(-50%, -50%);
   width: 120%;
   height: 120%;
-  background-color: rgba(255, 75, 139, 0.05);
+  background-color: rgba(59, 130, 246, 0.05);
   filter: blur(120px);
   border-radius: 50%;
   z-index: -10;
@@ -519,7 +524,7 @@ h1, h2, h3, h4, h5, h6,
   margin-bottom: 1.5rem;
 }
 
-.icon-pink { background-color: rgba(236, 72, 153, 0.2); }
+.icon-theme { background-color: rgba(59, 130, 246, 0.2); }
 .icon-blue { background-color: rgba(59, 130, 246, 0.2); }
 .icon-purple { background-color: rgba(168, 85, 247, 0.2); }
 
@@ -556,7 +561,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .feature-card:hover .feature-link {
-  color: var(--pink-primary);
+  color: var(--theme-primary);
 }
 
 .feature-link-icon {
@@ -579,7 +584,7 @@ h1, h2, h3, h4, h5, h6,
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(to bottom, transparent, rgba(255, 75, 139, 0.05), transparent);
+  background: linear-gradient(to bottom, transparent, rgba(59, 130, 246, 0.05), transparent);
 }
 
 .cta-content {
@@ -624,7 +629,7 @@ h1, h2, h3, h4, h5, h6,
 
 .btn-cta {
   padding: 1.25rem 3rem;
-  background: linear-gradient(to right, var(--pink-primary), var(--pink-secondary));
+  background: linear-gradient(to right, var(--theme-primary), var(--theme-secondary));
   color: var(--text-white);
   font-size: 1.25rem;
   font-weight: 700;
@@ -635,7 +640,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .btn-cta:hover {
-  box-shadow: 0 0 40px rgba(255, 75, 139, 0.6);
+  box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
   transform: scale(1.05);
 }
 
