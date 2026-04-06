@@ -415,6 +415,40 @@ def health():
     except Exception as e:
         return jsonify({"status": "error", "db": str(e)}), 500
 
+# ============================================================
+# 🔹 JOBS – Post New Job
+# ============================================================
+@app.route("/jobs", methods=["POST"])
+def post_job():
+    data = request.json or {}
+    title = data.get("title", "").strip()
+    category = data.get("category", "").strip()
+    work_mode = data.get("work_mode", "On-site")
+    location = data.get("location", "").strip()
+    min_experience = data.get("min_experience", 0)
+    salary_min = data.get("salary_min", 0)
+    salary_max = data.get("salary_max", 0)
+    description = data.get("description", "").strip()
+    company_id = data.get("company_id")
+
+    if not title or not category or not company_id:
+        return jsonify({"success": False, "message": "Title, category and company are required"}), 400
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("""
+            INSERT INTO Jobs (company_id, title, category, work_mode, location, min_experience, salary_min, salary_max, description)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+        """, (company_id, title, category, work_mode, location, min_experience, salary_min, salary_max, description))
+        conn.commit()
+        return jsonify({"success": True, "message": "Job posted successfully!", "job_id": cursor.lastrowid}), 201
+    except Exception as e:
+        conn.rollback()
+        return jsonify({"success": False, "message": str(e)}), 500
+    finally:
+        cursor.close()
+        conn.close()
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)

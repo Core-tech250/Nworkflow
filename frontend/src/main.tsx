@@ -8,6 +8,7 @@ import ExploreEcosystem from './pages/ExploreEcosystem.tsx';
 import ApplyModal from './pages/ApplyModal.tsx';
 import JobSeekerDashboard from './pages/JobSeekerDashboard.tsx';
 import RecruiterDashboard from './pages/RecruiterDashboard.tsx';
+import PostNewRole from './pages/PostNewRole.tsx';
 import './index.css';
 
 createRoot(document.getElementById('root')!).render(
@@ -21,6 +22,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/apply" element={<ApplyModal />} />
         <Route path="/dashboard/job-seeker" element={<JobSeekerDashboard />} />
         <Route path="/dashboard/recruiter" element={<RecruiterDashboard />} />
+        <Route path="/post-job" element={<PostNewRole />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

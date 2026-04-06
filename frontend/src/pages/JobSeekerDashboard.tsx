@@ -3,23 +3,49 @@ import { useNavigate } from 'react-router-dom';
 import '../index.css';
 
 interface User {
+    id: number;
     first_name: string;
     last_name?: string;
     email_id: string;
     role: string;
+    profile_strength?: number;
+    profile_pic_url?: string;
+    skills?: string;
+}
+
+interface DashboardData {
+    app_stats: Record<string, number>;
+    total_applications: number;
+    interviews: any[];
+    recent_applications: any[];
+    assessments: any[];
 }
 
 const JobSeekerDashboard: React.FC = () => {
     const navigate = useNavigate();
     const [user, setUser] = useState<User | null>(null);
+    const [dashData, setDashData] = useState<DashboardData | null>(null);
+    const [loading, setLoading] = useState(true);
 
-    // ── Guard: must be logged-in job seeker ─────────────────
     useEffect(() => {
         const raw = localStorage.getItem('user');
         if (!raw) { navigate('/login'); return; }
         const parsed: User = JSON.parse(raw);
-        if (parsed.role === 'employer') { navigate('/dashboard/recruiter'); return; }
+        if (parsed.role === 'Employer') { navigate('/dashboard/recruiter'); return; }
         setUser(parsed);
+
+        // Fetch dashboard data from backend
+        fetch(`/api/dashboard/job-seeker/${parsed.id}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    setDashData(data);
+                    // Update user with latest data from backend
+                    setUser(data.user);
+                }
+            })
+            .catch(err => console.error('Dashboard fetch error:', err))
+            .finally(() => setLoading(false));
     }, [navigate]);
 
     const handleLogout = () => {
@@ -27,9 +53,10 @@ const JobSeekerDashboard: React.FC = () => {
         navigate('/login');
     };
 
-    if (!user) return null; // still resolving guard
+    if (!user) return null;
 
     const displayName = user.first_name + (user.last_name ? ` ${user.last_name}` : '');
+    const skills = user.skills ? user.skills.split(',').map(s => s.trim()) : [];
 
     return (
         <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-dark)' }}>
@@ -52,11 +79,7 @@ const JobSeekerDashboard: React.FC = () => {
                         <span style={{ fontSize: '0.85rem', color: 'var(--text-dim)' }}>
                             👋 {displayName}
                         </span>
-                        <button
-                            className="btn-login"
-                            onClick={handleLogout}
-                            style={{ cursor: 'pointer' }}
-                        >
+                        <button className="btn-login" onClick={handleLogout} style={{ cursor: 'pointer' }}>
                             Log out
                         </button>
                     </div>
@@ -64,7 +87,7 @@ const JobSeekerDashboard: React.FC = () => {
             </nav>
 
             {/* ── MAIN ── */}
-            <main className="max-w-7xl" style={{ paddingTop: '8rem', paddingBottom: '5rem', margin: '0 auto', padding: '8rem 2rem 5rem' }}>
+            <main style={{ paddingTop: '8rem', paddingBottom: '5rem', margin: '0 auto', padding: '8rem 2rem 5rem', maxWidth: '80rem' }}>
 
                 {/* Welcome */}
                 <div style={{ marginBottom: '2.5rem' }}>
@@ -80,10 +103,10 @@ const JobSeekerDashboard: React.FC = () => {
                 {/* Stats row */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
                     {[
-                        { label: 'Profile Strength', value: '88%', color: '#3b82f6' },
-                        { label: 'Jobs Applied', value: '12', color: '#00a2ff' },
-                        { label: 'Interviews', value: '3', color: '#a855f7' },
-                        { label: 'Saved Jobs', value: '27', color: '#22c55e' },
+                        { label: 'Profile Strength', value: loading ? '...' : `${user.profile_strength ?? 0}%`, color: '#3b82f6' },
+                        { label: 'Jobs Applied', value: loading ? '...' : String(dashData?.total_applications ?? 0), color: '#00a2ff' },
+                        { label: 'Interviews', value: loading ? '...' : String(dashData?.interviews?.length ?? 0), color: '#a855f7' },
+                        { label: 'Shortlisted', value: loading ? '...' : String(dashData?.app_stats?.['Shortlisted'] ?? 0), color: '#22c55e' },
                     ].map(({ label, value, color }) => (
                         <div key={label} className="feature-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                             <h3 className="feature-title" style={{ fontSize: '0.875rem', color: 'var(--text-dim)', marginBottom: 0 }}>{label}</h3>
@@ -95,55 +118,76 @@ const JobSeekerDashboard: React.FC = () => {
                 {/* Two-col layout */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
 
-                    {/* Activity Pulse */}
+                    {/* Recent Applications */}
                     <div className="feature-card">
-                        <h2 className="feature-title">Activity Pulse</h2>
-                        <div style={{ padding: '2rem', border: '1px dashed var(--border-light)', borderRadius: '0.5rem', textAlign: 'center', height: '150px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                            <p className="feature-desc" style={{ margin: 0, opacity: 0.5 }}>[ Sent Applications vs Views Chart ]</p>
-                        </div>
+                        <h2 className="feature-title">Recent Applications</h2>
+                        {loading ? (
+                            <p className="feature-desc">Loading...</p>
+                        ) : dashData?.recent_applications?.length ? (
+                            <ul style={{ listStyle: 'none', padding: 0, margin: '1rem 0 0 0', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                                {dashData.recent_applications.slice(0, 4).map((app: any) => (
+                                    <li key={app.id} style={{ padding: '0.75rem', backgroundColor: 'rgba(255,255,255,0.02)', borderRadius: '0.5rem', border: '1px solid var(--border-light)' }}>
+                                        <p style={{ margin: '0 0 0.25rem 0', fontWeight: 'bold', color: 'white' }}>{app.job_title}</p>
+                                        <p className="feature-desc" style={{ margin: 0 }}>{app.company_name} · <span style={{ color: app.status === 'Shortlisted' ? '#22c55e' : app.status === 'Rejected' ? '#ef4444' : '#00a2ff' }}>{app.status}</span></p>
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p className="feature-desc" style={{ opacity: 0.5 }}>No applications yet</p>
+                        )}
                     </div>
 
-                    {/* Expertise */}
+                    {/* Your Skills */}
                     <div className="feature-card">
                         <h2 className="feature-title">Your Expertise</h2>
                         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '1rem' }}>
-                            {['Figma', 'UI Design', 'React', 'Tailwind', 'Prototyping'].map((skill) => (
+                            {skills.length > 0 ? skills.map((skill) => (
                                 <span key={skill} className="badge">
                                     <span className="badge-dot" style={{ backgroundColor: 'var(--theme-primary)' }}></span>
                                     <span className="badge-text" style={{ color: 'white' }}>{skill}</span>
                                 </span>
-                            ))}
+                            )) : (
+                                <p className="feature-desc" style={{ opacity: 0.5 }}>No skills added yet</p>
+                            )}
                         </div>
                     </div>
 
-                    {/* Career Progression */}
+                    {/* Upcoming Interviews */}
                     <div className="feature-card" style={{ padding: '2rem' }}>
-                        <h2 className="feature-title">Career Progression</h2>
-                        <div style={{ marginTop: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                            <div style={{ borderLeft: '2px solid var(--theme-primary)', paddingLeft: '1rem' }}>
-                                <h4 style={{ margin: 0, color: 'white' }}>Senior Product Designer</h4>
-                                <p className="feature-desc" style={{ margin: 0 }}>Current Goal</p>
-                            </div>
-                            <div style={{ borderLeft: '2px solid var(--border-light)', paddingLeft: '1rem' }}>
-                                <h4 style={{ margin: 0, color: 'var(--text-dim)' }}>Mid-Level Designer</h4>
-                                <p className="feature-desc" style={{ margin: 0 }}>Completed 2022</p>
-                            </div>
-                        </div>
+                        <h2 className="feature-title">Upcoming Interviews</h2>
+                        {loading ? (
+                            <p className="feature-desc">Loading...</p>
+                        ) : dashData?.interviews?.length ? (
+                            <ul style={{ listStyle: 'none', padding: 0, margin: '1.5rem 0 0 0', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                                {dashData.interviews.map((iv: any, i: number) => (
+                                    <li key={i} style={{ padding: '1rem', backgroundColor: 'rgba(255,255,255,0.02)', borderRadius: '0.5rem', border: '1px solid var(--border-light)' }}>
+                                        <p style={{ margin: '0 0 0.25rem 0', fontWeight: 'bold', color: 'white' }}>{iv.job_title} - {iv.company_name}</p>
+                                        <p className="feature-desc" style={{ margin: 0 }}>{new Date(iv.interview_date).toLocaleString()} · {iv.interview_type}</p>
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p className="feature-desc" style={{ opacity: 0.5, marginTop: '1rem' }}>No upcoming interviews</p>
+                        )}
                     </div>
 
-                    {/* Upcoming Events */}
+                    {/* Skill Assessments */}
                     <div className="feature-card" style={{ padding: '2rem' }}>
-                        <h2 className="feature-title">Upcoming Events</h2>
-                        <ul style={{ listStyle: 'none', padding: 0, margin: '1.5rem 0 0 0', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                            <li style={{ padding: '1rem', backgroundColor: 'rgba(255,255,255,0.02)', borderRadius: '0.5rem', border: '1px solid var(--border-light)' }}>
-                                <p style={{ margin: '0 0 0.25rem 0', fontWeight: 'bold' }}>Interview: Stripe</p>
-                                <p className="feature-desc" style={{ margin: 0 }}>Oct 24, 2:00 PM</p>
-                            </li>
-                            <li style={{ padding: '1rem', backgroundColor: 'rgba(255,255,255,0.02)', borderRadius: '0.5rem', border: '1px solid var(--border-light)' }}>
-                                <p style={{ margin: '0 0 0.25rem 0', fontWeight: 'bold' }}>Portfolio Review</p>
-                                <p className="feature-desc" style={{ margin: 0 }}>Oct 26, 11:30 AM</p>
-                            </li>
-                        </ul>
+                        <h2 className="feature-title">Skill Assessments</h2>
+                        {loading ? (
+                            <p className="feature-desc">Loading...</p>
+                        ) : dashData?.assessments?.length ? (
+                            <ul style={{ listStyle: 'none', padding: 0, margin: '1.5rem 0 0 0', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                                {dashData.assessments.map((sa: any, i: number) => (
+                                    <li key={i} style={{ padding: '1rem', backgroundColor: 'rgba(255,255,255,0.02)', borderRadius: '0.5rem', border: '1px solid var(--border-light)' }}>
+                                        <p style={{ margin: '0 0 0.25rem 0', fontWeight: 'bold', color: 'white' }}>{sa.test_name}</p>
+                                        <p className="feature-desc" style={{ margin: 0 }}>Score: {sa.score_percentage}% · <span style={{ color: sa.status === 'Completed' ? '#22c55e' : '#f59e0b' }}>{sa.status}</span></p>
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p className="feature-desc" style={{ opacity: 0.5, marginTop: '1rem' }}>No assessments yet</p>
+                        )}
                     </div>
                 </div>
 
