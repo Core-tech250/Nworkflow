@@ -1,12 +1,25 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# 🚀 Job Hunting Platform (workflo)
 
-# Run and deploy your AI Studio app
+## 📌 Overview
+A full-stack job portal web application that allows users to search, apply, and manage job applications in one place.
 
-This contains everything you need to run your app locally.
+---
 
-View your app in AI Studio: https://ai.studio/apps/8ceb6ee2-9d7f-42bc-b39c-c49d6409b2bf
+## ✨ Features
+- 🔐 User Authentication (Login/Signup)
+- 🔍 Job Search & Filtering
+- 📄 Apply to Jobs
+- 📊 User Dashboard
+- 🧑‍💼 Job Posting System (Admin/Recruiter)
+
+---
+
+## 🛠️ Tech Stack
+**Frontend:** TypeScript / React (if used)  
+**Backend:** Node.js / Express (or your backend)  
+**Database:** (MongoDB / MySQL — mention yours)
+
+---
 
 ## Run Locally
 
